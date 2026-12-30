@@ -11,7 +11,7 @@ Team: H Mohamed Aaryan (CH.SC.U4AIE24023), A Kaileshwar (CH.SC.U4AIE24031).
 ## Layout
 | Path | Contents |
 |---|---|
-| `report/BD-29_Review_1_Report.docx` | Review 1 report |
+| `report/BD-29 Review 1 Report.docx` | Review 1 report |
 | `configs/plan.yaml` | Experiment plan (search space, budgets, seeds) |
 | `src/bd29/` | Data pipeline, trial harness, tuning strategies, analysis |
 | `scripts/` | Numbered entry points, run in order from Ubuntu (WSL2) |
