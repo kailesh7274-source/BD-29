@@ -1,0 +1,11 @@
+# torch (CPU build) is installed by the setup script from the PyTorch CPU index; needed by Optuna GPSampler
+# pyspark is pinned by scripts/01_setup_env.sh to the exact Spark binary version (do not install it from here)
+optuna>=4.5,<6
+numpy>=1.26
+pandas>=2.2,<3
+pyarrow>=18
+scipy>=1.11
+scikit-learn>=1.4
+shap>=0.45
+pyyaml>=6
+matplotlib>=3.8

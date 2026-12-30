@@ -1,0 +1,993 @@
+{
+  "n_counted_trials": 455,
+  "timing": {
+    "trials": 455,
+    "mean_wall_s_by_model": {
+      "gbt": 99.4,
+      "lr": 42.7,
+      "rf": 93.9
+    },
+    "mean_startup_s": 11.1,
+    "mean_load_s": 13.1,
+    "fixed_share_of_wall": 0.48,
+    "timeouts": 2,
+    "out_of_memory": 8
+  },
+  "rq1": {
+    "summary": [
+      {
+        "model": "gbt",
+        "method": "default",
+        "seeds": 1,
+        "hv_mean": 0.10868,
+        "hv_sd": null,
+        "best_auc_mean": 0.78035,
+        "best_auc_sd": null,
+        "auc_cap_mean": null,
+        "cs_best_median": 459.79,
+        "cs_spent_mean": 459.79
+      },
+      {
+        "model": "gbt",
+        "method": "joint_bo",
+        "seeds": 1,
+        "hv_mean": 0.31043,
+        "hv_sd": null,
+        "best_auc_mean": 0.81784,
+        "best_auc_sd": null,
+        "auc_cap_mean": 0.81593,
+        "cs_best_median": 1044.12,
+        "cs_spent_mean": 6277.38
+      },
+      {
+        "model": "gbt",
+        "method": "random",
+        "seeds": 1,
+        "hv_mean": 0.20689,
+        "hv_sd": null,
+        "best_auc_mean": 0.80948,
+        "best_auc_sd": null,
+        "auc_cap_mean": 0.80948,
+        "cs_best_median": 341.15,
+        "cs_spent_mean": 10320.6
+      },
+      {
+        "model": "gbt",
+        "method": "sequential",
+        "seeds": 1,
+        "hv_mean": 0.22784,
+        "hv_sd": null,
+        "best_auc_mean": 0.80899,
+        "best_auc_sd": null,
+        "auc_cap_mean": 0.80899,
+        "cs_best_median": 332.87,
+        "cs_spent_mean": 8300.49
+      },
+      {
+        "model": "lr",
+        "method": "default",
+        "seeds": 1,
+        "hv_mean": 0.04384,
+        "hv_sd": null,
+        "best_auc_mean": 0.68483,
+        "best_auc_sd": null,
+        "auc_cap_mean": null,
+        "cs_best_median": 418.25,
+        "cs_spent_mean": 418.25
+      },
+      {
+        "model": "lr",
+        "method": "joint_bo",
+        "seeds": 1,
+        "hv_mean": 0.18474,
+        "hv_sd": null,
+        "best_auc_mean": 0.68478,
+        "best_auc_sd": null,
+        "auc_cap_mean": 0.68478,
+        "cs_best_median": 58.39,
+        "cs_spent_mean": 3241.66
+      },
+      {
+        "model": "lr",
+        "method": "random",
+        "seeds": 1,
+        "hv_mean": 0.12783,
+        "hv_sd": null,
+        "best_auc_mean": 0.68476,
+        "best_auc_sd": null,
+        "auc_cap_mean": 0.68465,
+        "cs_best_median": 347.04,
+        "cs_spent_mean": 6420.72
+      },
+      {
+        "model": "lr",
+        "method": "sequential",
+        "seeds": 1,
+        "hv_mean": 0.1175,
+        "hv_sd": null,
+        "best_auc_mean": 0.68478,
+        "best_auc_sd": null,
+        "auc_cap_mean": 0.68478,
+        "cs_best_median": 738.28,
+        "cs_spent_mean": 7860.72
+      },
+      {
+        "model": "rf",
+        "method": "default",
+        "seeds": 1,
+        "hv_mean": 0.11822,
+        "hv_sd": null,
+        "best_auc_mean": 0.74002,
+        "best_auc_sd": null,
+        "auc_cap_mean": 0.74002,
+        "cs_best_median": 366.0,
+        "cs_spent_mean": 366.0
+      },
+      {
+        "model": "rf",
+        "method": "joint_bo",
+        "seeds": 1,
+        "hv_mean": 0.27283,
+        "hv_sd": null,
+        "best_auc_mean": 0.79161,
+        "best_auc_sd": null,
+        "auc_cap_mean": 0.78672,
+        "cs_best_median": 432.05,
+        "cs_spent_mean": 9679.63
+      },
+      {
+        "model": "rf",
+        "method": "random",
+        "seeds": 1,
+        "hv_mean": 0.18999,
+        "hv_sd": null,
+        "best_auc_mean": 0.78437,
+        "best_auc_sd": null,
+        "auc_cap_mean": 0.77671,
+        "cs_best_median": 886.96,
+        "cs_spent_mean": 13461.37
+      },
+      {
+        "model": "rf",
+        "method": "sequential",
+        "seeds": 1,
+        "hv_mean": 0.19056,
+        "hv_sd": null,
+        "best_auc_mean": 0.79285,
+        "best_auc_sd": null,
+        "auc_cap_mean": 0.79262,
+        "cs_best_median": 843.79,
+        "cs_spent_mean": 9137.46
+      }
+    ],
+    "tests": [
+      {
+        "a": "joint_bo",
+        "b": "sequential",
+        "scope": "gbt",
+        "metric": "hv",
+        "n_pairs": 1,
+        "median_diff": 0.08259,
+        "a_wins": 1,
+        "b_wins": 0,
+        "p_value": null,
+        "rank_biserial": null
+      },
+      {
+        "a": "joint_bo",
+        "b": "sequential",
+        "scope": "gbt",
+        "metric": "best_auc",
+        "n_pairs": 1,
+        "median_diff": 0.00885,
+        "a_wins": 1,
+        "b_wins": 0,
+        "p_value": null,
+        "rank_biserial": null
+      },
+      {
+        "a": "joint_bo",
+        "b": "sequential",
+        "scope": "gbt",
+        "metric": "best_auc_under_cap",
+        "n_pairs": 1,
+        "median_diff": 0.00694,
+        "a_wins": 1,
+        "b_wins": 0,
+        "p_value": null,
+        "rank_biserial": null
+      },
+      {
+        "a": "joint_bo",
+        "b": "sequential",
+        "scope": "lr",
+        "metric": "hv",
+        "n_pairs": 1,
+        "median_diff": 0.06724,
+        "a_wins": 1,
+        "b_wins": 0,
+        "p_value": null,
+        "rank_biserial": null
+      },
+      {
+        "a": "joint_bo",
+        "b": "sequential",
+        "scope": "lr",
+        "metric": "best_auc",
+        "n_pairs": 1,
+        "median_diff": -0.0,
+        "a_wins": 0,
+        "b_wins": 1,
+        "p_value": null,
+        "rank_biserial": null
+      },
+      {
+        "a": "joint_bo",
+        "b": "sequential",
+        "scope": "lr",
+        "metric": "best_auc_under_cap",
+        "n_pairs": 1,
+        "median_diff": -0.0,
+        "a_wins": 0,
+        "b_wins": 1,
+        "p_value": null,
+        "rank_biserial": null
+      },
+      {
+        "a": "joint_bo",
+        "b": "sequential",
+        "scope": "rf",
+        "metric": "hv",
+        "n_pairs": 1,
+        "median_diff": 0.08227,
+        "a_wins": 1,
+        "b_wins": 0,
+        "p_value": null,
+        "rank_biserial": null
+      },
+      {
+        "a": "joint_bo",
+        "b": "sequential",
+        "scope": "rf",
+        "metric": "best_auc",
+        "n_pairs": 1,
+        "median_diff": -0.00124,
+        "a_wins": 0,
+        "b_wins": 1,
+        "p_value": null,
+        "rank_biserial": null
+      },
+      {
+        "a": "joint_bo",
+        "b": "sequential",
+        "scope": "rf",
+        "metric": "best_auc_under_cap",
+        "n_pairs": 1,
+        "median_diff": -0.00589,
+        "a_wins": 0,
+        "b_wins": 1,
+        "p_value": null,
+        "rank_biserial": null
+      },
+      {
+        "a": "joint_bo",
+        "b": "sequential",
+        "scope": "pooled",
+        "metric": "hv",
+        "n_pairs": 3,
+        "median_diff": 0.08227,
+        "a_wins": 3,
+        "b_wins": 0,
+        "p_value": 0.25,
+        "rank_biserial": 1.0
+      },
+      {
+        "a": "joint_bo",
+        "b": "sequential",
+        "scope": "pooled",
+        "metric": "best_auc",
+        "n_pairs": 3,
+        "median_diff": -0.0,
+        "a_wins": 1,
+        "b_wins": 2,
+        "p_value": 1.0,
+        "rank_biserial": 0.0
+      },
+      {
+        "a": "joint_bo",
+        "b": "sequential",
+        "scope": "pooled",
+        "metric": "best_auc_under_cap",
+        "n_pairs": 3,
+        "median_diff": -0.0,
+        "a_wins": 1,
+        "b_wins": 2,
+        "p_value": 1.0,
+        "rank_biserial": 0.0
+      },
+      {
+        "a": "joint_bo",
+        "b": "random",
+        "scope": "gbt",
+        "metric": "hv",
+        "n_pairs": 1,
+        "median_diff": 0.10354,
+        "a_wins": 1,
+        "b_wins": 0,
+        "p_value": null,
+        "rank_biserial": null
+      },
+      {
+        "a": "joint_bo",
+        "b": "random",
+        "scope": "gbt",
+        "metric": "best_auc",
+        "n_pairs": 1,
+        "median_diff": 0.00836,
+        "a_wins": 1,
+        "b_wins": 0,
+        "p_value": null,
+        "rank_biserial": null
+      },
+      {
+        "a": "joint_bo",
+        "b": "random",
+        "scope": "gbt",
+        "metric": "best_auc_under_cap",
+        "n_pairs": 1,
+        "median_diff": 0.00644,
+        "a_wins": 1,
+        "b_wins": 0,
+        "p_value": null,
+        "rank_biserial": null
+      },
+      {
+        "a": "joint_bo",
+        "b": "random",
+        "scope": "lr",
+        "metric": "hv",
+        "n_pairs": 1,
+        "median_diff": 0.05691,
+        "a_wins": 1,
+        "b_wins": 0,
+        "p_value": null,
+        "rank_biserial": null
+      },
+      {
+        "a": "joint_bo",
+        "b": "random",
+        "scope": "lr",
+        "metric": "best_auc",
+        "n_pairs": 1,
+        "median_diff": 2e-05,
+        "a_wins": 1,
+        "b_wins": 0,
+        "p_value": null,
+        "rank_biserial": null
+      },
+      {
+        "a": "joint_bo",
+        "b": "random",
+        "scope": "lr",
+        "metric": "best_auc_under_cap",
+        "n_pairs": 1,
+        "median_diff": 0.00013,
+        "a_wins": 1,
+        "b_wins": 0,
+        "p_value": null,
+        "rank_biserial": null
+      },
+      {
+        "a": "joint_bo",
+        "b": "random",
+        "scope": "rf",
+        "metric": "hv",
+        "n_pairs": 1,
+        "median_diff": 0.08283,
+        "a_wins": 1,
+        "b_wins": 0,
+        "p_value": null,
+        "rank_biserial": null
+      },
+      {
+        "a": "joint_bo",
+        "b": "random",
+        "scope": "rf",
+        "metric": "best_auc",
+        "n_pairs": 1,
+        "median_diff": 0.00724,
+        "a_wins": 1,
+        "b_wins": 0,
+        "p_value": null,
+        "rank_biserial": null
+      },
+      {
+        "a": "joint_bo",
+        "b": "random",
+        "scope": "rf",
+        "metric": "best_auc_under_cap",
+        "n_pairs": 1,
+        "median_diff": 0.01001,
+        "a_wins": 1,
+        "b_wins": 0,
+        "p_value": null,
+        "rank_biserial": null
+      },
+      {
+        "a": "joint_bo",
+        "b": "random",
+        "scope": "pooled",
+        "metric": "hv",
+        "n_pairs": 3,
+        "median_diff": 0.08283,
+        "a_wins": 3,
+        "b_wins": 0,
+        "p_value": 0.25,
+        "rank_biserial": 1.0
+      },
+      {
+        "a": "joint_bo",
+        "b": "random",
+        "scope": "pooled",
+        "metric": "best_auc",
+        "n_pairs": 3,
+        "median_diff": 0.00724,
+        "a_wins": 3,
+        "b_wins": 0,
+        "p_value": 0.25,
+        "rank_biserial": 1.0
+      },
+      {
+        "a": "joint_bo",
+        "b": "random",
+        "scope": "pooled",
+        "metric": "best_auc_under_cap",
+        "n_pairs": 3,
+        "median_diff": 0.00644,
+        "a_wins": 3,
+        "b_wins": 0,
+        "p_value": 0.25,
+        "rank_biserial": 1.0
+      },
+      {
+        "a": "sequential",
+        "b": "random",
+        "scope": "gbt",
+        "metric": "hv",
+        "n_pairs": 1,
+        "median_diff": 0.02096,
+        "a_wins": 1,
+        "b_wins": 0,
+        "p_value": null,
+        "rank_biserial": null
+      },
+      {
+        "a": "sequential",
+        "b": "random",
+        "scope": "gbt",
+        "metric": "best_auc",
+        "n_pairs": 1,
+        "median_diff": -0.0005,
+        "a_wins": 0,
+        "b_wins": 1,
+        "p_value": null,
+        "rank_biserial": null
+      },
+      {
+        "a": "sequential",
+        "b": "random",
+        "scope": "gbt",
+        "metric": "best_auc_under_cap",
+        "n_pairs": 1,
+        "median_diff": -0.0005,
+        "a_wins": 0,
+        "b_wins": 1,
+        "p_value": null,
+        "rank_biserial": null
+      },
+      {
+        "a": "sequential",
+        "b": "random",
+        "scope": "lr",
+        "metric": "hv",
+        "n_pairs": 1,
+        "median_diff": -0.01034,
+        "a_wins": 0,
+        "b_wins": 1,
+        "p_value": null,
+        "rank_biserial": null
+      },
+      {
+        "a": "sequential",
+        "b": "random",
+        "scope": "lr",
+        "metric": "best_auc",
+        "n_pairs": 1,
+        "median_diff": 3e-05,
+        "a_wins": 1,
+        "b_wins": 0,
+        "p_value": null,
+        "rank_biserial": null
+      },
+      {
+        "a": "sequential",
+        "b": "random",
+        "scope": "lr",
+        "metric": "best_auc_under_cap",
+        "n_pairs": 1,
+        "median_diff": 0.00014,
+        "a_wins": 1,
+        "b_wins": 0,
+        "p_value": null,
+        "rank_biserial": null
+      },
+      {
+        "a": "sequential",
+        "b": "random",
+        "scope": "rf",
+        "metric": "hv",
+        "n_pairs": 1,
+        "median_diff": 0.00057,
+        "a_wins": 1,
+        "b_wins": 0,
+        "p_value": null,
+        "rank_biserial": null
+      },
+      {
+        "a": "sequential",
+        "b": "random",
+        "scope": "rf",
+        "metric": "best_auc",
+        "n_pairs": 1,
+        "median_diff": 0.00848,
+        "a_wins": 1,
+        "b_wins": 0,
+        "p_value": null,
+        "rank_biserial": null
+      },
+      {
+        "a": "sequential",
+        "b": "random",
+        "scope": "rf",
+        "metric": "best_auc_under_cap",
+        "n_pairs": 1,
+        "median_diff": 0.01591,
+        "a_wins": 1,
+        "b_wins": 0,
+        "p_value": null,
+        "rank_biserial": null
+      },
+      {
+        "a": "sequential",
+        "b": "random",
+        "scope": "pooled",
+        "metric": "hv",
+        "n_pairs": 3,
+        "median_diff": 0.00057,
+        "a_wins": 2,
+        "b_wins": 1,
+        "p_value": 0.75,
+        "rank_biserial": 0.33333
+      },
+      {
+        "a": "sequential",
+        "b": "random",
+        "scope": "pooled",
+        "metric": "best_auc",
+        "n_pairs": 3,
+        "median_diff": 3e-05,
+        "a_wins": 2,
+        "b_wins": 1,
+        "p_value": 0.75,
+        "rank_biserial": 0.33333
+      },
+      {
+        "a": "sequential",
+        "b": "random",
+        "scope": "pooled",
+        "metric": "best_auc_under_cap",
+        "n_pairs": 3,
+        "median_diff": 0.00014,
+        "a_wins": 2,
+        "b_wins": 1,
+        "p_value": 0.75,
+        "rank_biserial": 0.33333
+      }
+    ]
+  },
+  "rq3": {
+    "lr": {
+      "n_configs_complete": 48,
+      "p10": {
+        "n": 48,
+        "spearman": 1.0,
+        "spearman_p": 7.06823044228019e-75,
+        "kendall": 0.995,
+        "top5_overlap": 1.0,
+        "wall_ratio_vs_p100": 0.937,
+        "fit_ratio_vs_p100": 0.868
+      },
+      "p25": {
+        "n": 48,
+        "spearman": 0.998,
+        "spearman_p": 6.175935359846593e-56,
+        "kendall": 0.982,
+        "top5_overlap": 1.0,
+        "wall_ratio_vs_p100": 0.944,
+        "fit_ratio_vs_p100": 0.892
+      }
+    },
+    "rf": {
+      "n_configs_complete": 42,
+      "p10": {
+        "n": 42,
+        "spearman": 0.765,
+        "spearman_p": 3.759762435984124e-09,
+        "kendall": 0.787,
+        "top5_overlap": 0.8,
+        "wall_ratio_vs_p100": 0.505,
+        "fit_ratio_vs_p100": 0.374
+      },
+      "p25": {
+        "n": 42,
+        "spearman": 0.896,
+        "spearman_p": 1.170603697342785e-15,
+        "kendall": 0.899,
+        "top5_overlap": 1.0,
+        "wall_ratio_vs_p100": 0.589,
+        "fit_ratio_vs_p100": 0.489
+      }
+    }
+  },
+  "rq2": {
+    "gbt": {
+      "n_samples": 20,
+      "AUC": {
+        "surrogate_cv_r2": 0.281,
+        "main_effects": {
+          "stepSize": 0.011143,
+          "maxIter": 0.002841,
+          "maxDepth": 0.001443,
+          "cores": 0.000488,
+          "memory_gb": 0.00038,
+          "subsamplingRate": 0.00037,
+          "partitions": 0.000279,
+          "instances": 0.000247
+        },
+        "top_pairs_all": [
+          {
+            "pair": "maxIter x stepSize",
+            "shap_interaction": 0.001069
+          },
+          {
+            "pair": "maxDepth x stepSize",
+            "shap_interaction": 0.000461
+          },
+          {
+            "pair": "stepSize x partitions",
+            "shap_interaction": 0.000312
+          },
+          {
+            "pair": "stepSize x subsamplingRate",
+            "shap_interaction": 0.000292
+          },
+          {
+            "pair": "maxIter x maxDepth",
+            "shap_interaction": 0.000183
+          }
+        ],
+        "top_hp_x_resource": [
+          {
+            "pair": "stepSize x partitions",
+            "shap_interaction": 0.000312,
+            "H": 0.027
+          },
+          {
+            "pair": "stepSize x memory_gb",
+            "shap_interaction": 0.000114,
+            "H": 0.013
+          },
+          {
+            "pair": "stepSize x cores",
+            "shap_interaction": 0.000107,
+            "H": 0.011
+          },
+          {
+            "pair": "stepSize x instances",
+            "shap_interaction": 9.3e-05,
+            "H": 0.008
+          }
+        ]
+      },
+      "log10 core-seconds": {
+        "surrogate_cv_r2": -0.609,
+        "main_effects": {
+          "partitions": 0.104964,
+          "maxDepth": 0.036052,
+          "cores": 0.034373,
+          "subsamplingRate": 0.021386,
+          "maxIter": 0.019077,
+          "stepSize": 0.009909,
+          "memory_gb": 0.003244,
+          "instances": 0.000262
+        },
+        "top_pairs_all": [
+          {
+            "pair": "stepSize x partitions",
+            "shap_interaction": 0.007903
+          },
+          {
+            "pair": "maxDepth x partitions",
+            "shap_interaction": 0.007054
+          },
+          {
+            "pair": "maxDepth x stepSize",
+            "shap_interaction": 0.005285
+          },
+          {
+            "pair": "subsamplingRate x partitions",
+            "shap_interaction": 0.004936
+          },
+          {
+            "pair": "cores x partitions",
+            "shap_interaction": 0.003865
+          }
+        ],
+        "top_hp_x_resource": [
+          {
+            "pair": "stepSize x partitions",
+            "shap_interaction": 0.007903,
+            "H": 0.075
+          },
+          {
+            "pair": "maxDepth x partitions",
+            "shap_interaction": 0.007054,
+            "H": 0.049
+          },
+          {
+            "pair": "subsamplingRate x partitions",
+            "shap_interaction": 0.004936,
+            "H": 0.041
+          },
+          {
+            "pair": "subsamplingRate x cores",
+            "shap_interaction": 0.003046,
+            "H": 0.071
+          }
+        ]
+      }
+    },
+    "lr": {
+      "n_samples": 68,
+      "AUC": {
+        "surrogate_cv_r2": 0.832,
+        "main_effects": {
+          "regParam": 0.049465,
+          "elasticNetParam": 0.012659,
+          "partitions": 0.000539,
+          "instances": 0.000499,
+          "maxIter": 0.000394,
+          "cores": 0.000156,
+          "memory_gb": 0.000104
+        },
+        "top_pairs_all": [
+          {
+            "pair": "regParam x elasticNetParam",
+            "shap_interaction": 0.014367
+          },
+          {
+            "pair": "regParam x partitions",
+            "shap_interaction": 0.000741
+          },
+          {
+            "pair": "regParam x instances",
+            "shap_interaction": 0.000561
+          },
+          {
+            "pair": "regParam x maxIter",
+            "shap_interaction": 0.000461
+          },
+          {
+            "pair": "regParam x cores",
+            "shap_interaction": 0.000246
+          }
+        ],
+        "top_hp_x_resource": [
+          {
+            "pair": "regParam x partitions",
+            "shap_interaction": 0.000741,
+            "H": 0.014
+          },
+          {
+            "pair": "regParam x instances",
+            "shap_interaction": 0.000561,
+            "H": 0.013
+          },
+          {
+            "pair": "regParam x cores",
+            "shap_interaction": 0.000246,
+            "H": 0.007
+          },
+          {
+            "pair": "elasticNetParam x partitions",
+            "shap_interaction": 0.000229,
+            "H": 0.02
+          }
+        ]
+      },
+      "log10 core-seconds": {
+        "surrogate_cv_r2": 0.219,
+        "main_effects": {
+          "instances": 0.08409,
+          "cores": 0.064383,
+          "maxIter": 0.027504,
+          "partitions": 0.017795,
+          "regParam": 0.01666,
+          "elasticNetParam": 0.007474,
+          "memory_gb": 0.004337
+        },
+        "top_pairs_all": [
+          {
+            "pair": "instances x cores",
+            "shap_interaction": 0.033907
+          },
+          {
+            "pair": "maxIter x instances",
+            "shap_interaction": 0.014981
+          },
+          {
+            "pair": "cores x partitions",
+            "shap_interaction": 0.010998
+          },
+          {
+            "pair": "elasticNetParam x instances",
+            "shap_interaction": 0.0072
+          },
+          {
+            "pair": "regParam x instances",
+            "shap_interaction": 0.006612
+          }
+        ],
+        "top_hp_x_resource": [
+          {
+            "pair": "maxIter x instances",
+            "shap_interaction": 0.014981,
+            "H": 0.144
+          },
+          {
+            "pair": "elasticNetParam x instances",
+            "shap_interaction": 0.0072,
+            "H": 0.073
+          },
+          {
+            "pair": "regParam x instances",
+            "shap_interaction": 0.006612,
+            "H": 0.065
+          },
+          {
+            "pair": "maxIter x cores",
+            "shap_interaction": 0.006559,
+            "H": 0.091
+          }
+        ]
+      }
+    },
+    "rf": {
+      "n_samples": 62,
+      "AUC": {
+        "surrogate_cv_r2": -0.552,
+        "main_effects": {
+          "maxDepth": 0.011704,
+          "numTrees": 0.009025,
+          "subsamplingRate": 0.00554,
+          "partitions": 0.003211,
+          "maxBins": 0.002732,
+          "cores": 0.001987,
+          "instances": 0.0015,
+          "memory_gb": 0.000467
+        },
+        "top_pairs_all": [
+          {
+            "pair": "numTrees x maxDepth",
+            "shap_interaction": 0.003344
+          },
+          {
+            "pair": "maxDepth x maxBins",
+            "shap_interaction": 0.002916
+          },
+          {
+            "pair": "numTrees x subsamplingRate",
+            "shap_interaction": 0.002714
+          },
+          {
+            "pair": "maxDepth x subsamplingRate",
+            "shap_interaction": 0.001214
+          },
+          {
+            "pair": "maxDepth x instances",
+            "shap_interaction": 0.001172
+          }
+        ],
+        "top_hp_x_resource": [
+          {
+            "pair": "maxDepth x instances",
+            "shap_interaction": 0.001172,
+            "H": 0.126
+          },
+          {
+            "pair": "maxDepth x partitions",
+            "shap_interaction": 0.001078,
+            "H": 0.106
+          },
+          {
+            "pair": "numTrees x instances",
+            "shap_interaction": 0.000823,
+            "H": 0.089
+          },
+          {
+            "pair": "subsamplingRate x instances",
+            "shap_interaction": 0.000722,
+            "H": 0.103
+          }
+        ]
+      },
+      "log10 core-seconds": {
+        "surrogate_cv_r2": 0.643,
+        "main_effects": {
+          "maxDepth": 0.186205,
+          "numTrees": 0.108904,
+          "maxBins": 0.026722,
+          "subsamplingRate": 0.009776,
+          "cores": 0.00941,
+          "instances": 0.008091,
+          "partitions": 0.007517,
+          "memory_gb": 0.004158
+        },
+        "top_pairs_all": [
+          {
+            "pair": "numTrees x maxDepth",
+            "shap_interaction": 0.060065
+          },
+          {
+            "pair": "maxDepth x maxBins",
+            "shap_interaction": 0.022679
+          },
+          {
+            "pair": "maxDepth x subsamplingRate",
+            "shap_interaction": 0.017172
+          },
+          {
+            "pair": "numTrees x subsamplingRate",
+            "shap_interaction": 0.007457
+          },
+          {
+            "pair": "maxDepth x partitions",
+            "shap_interaction": 0.006348
+          }
+        ],
+        "top_hp_x_resource": [
+          {
+            "pair": "maxDepth x partitions",
+            "shap_interaction": 0.006348,
+            "H": 0.032
+          },
+          {
+            "pair": "numTrees x partitions",
+            "shap_interaction": 0.004796,
+            "H": 0.045
+          },
+          {
+            "pair": "maxDepth x instances",
+            "shap_interaction": 0.003942,
+            "H": 0.023
+          },
+          {
+            "pair": "numTrees x instances",
+            "shap_interaction": 0.003576,
+            "H": 0.034
+          }
+        ]
+      }
+    }
+  }
+}

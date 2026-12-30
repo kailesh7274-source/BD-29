@@ -1,0 +1,56 @@
+# BD-29 locked experiment plan (Phase 0, locked 2026-12-11 11:31 IST)
+# Single source of truth for every script. Change only with a LOGBOOK entry.
+
+project:
+  id: BD-29
+  title: Joint Hyperparameter and Cluster-Resource Co-Optimisation for Spark MLlib Models
+  team: [H Mohamed Aaryan (CH.SC.U4AIE24023), Kaileshwar A (CH.SC.U4AIE24031)]
+
+environment:
+  spark_preferred: "4.1"        # fallback "4.0"; exact version chosen by scripts/01_setup_env.sh
+  optuna_min: "4.5"             # GPSampler: multi-objective since 4.4, constraints since 4.5
+  java_ok: [17, 21]
+  python_min: "3.10"
+
+cluster:                         # single-machine Spark standalone
+  master_url: spark://localhost:7077
+  worker_cores: 8
+  worker_memory_gb: 8            # was 9 in Phase 0; lowered so driver + daemons fit in 12 GB WSL (LOGBOOK S1-03)
+  driver_memory: 2g
+  daemon_memory: 512m
+  executor_overhead: max(384 MB, 0.10 x executor memory)   # counted in the validator
+
+data:
+  name: HIGGS (UCI id 280)
+  test_rows: 500000              # official test set = last 500k rows
+  pool_rows: 10500000            # first 10.5M rows
+  full_rows: 1000000             # the "100%" fidelity set, stratified sample from the pool
+  val_fraction: 0.2              # 800k train / 200k validation
+  fidelities: [0.10, 0.25, 1.00] # nested subsets of TRAIN; validation set stays fixed
+  seed: 29
+
+search_space:
+  resources:                     # sampled via reparameterisation (always feasible)
+    instances: [1, 4]
+    core_frac: [0.0, 1.0]        # cores = 1 + round(core_frac * (floor(8/instances) - 1))
+    mem_frac: [0.0, 1.0]         # memory = 1 GB + mem_frac * (max_mem(instances) - 1), floor to 0.5 GB; max_mem = 7.0/3.5/2.0/1.5 GB
+    partitions_log2: [3, 7]      # 8..128 input partitions
+  lr:  {regParam: [1.0e-4, 1.0, log], elasticNetParam: [0.0, 1.0], maxIter: [10, 200]}
+  rf:  {numTrees: [10, 150], maxDepth: [3, 12], maxBins: [16, 128], subsamplingRate: [0.5, 1.0]}
+  gbt: {maxIter: [10, 80], maxDepth: [2, 8], stepSize: [0.01, 0.3, log], subsamplingRate: [0.5, 1.0]}
+  reference_allocation: {instances: 2, cores: 4, memory_gb: 3.5, partitions: 16}  # Default + Sequential stage 1
+
+experiment:
+  models: [lr, rf, gbt]
+  seeds: 6
+  budget_B: 20
+  methods: [default, random, sequential, joint_bo]
+  joint_bo: {sampler: GPSampler, objectives: [maximize val_auc, minimize core_seconds], sobol_warmup: 6}
+  sequential: {stage1_trials: 10, stage2_trials: 10, sobol_warmup_per_stage: 3, handoff: best_val_auc}
+  trial_timeout_min: 10
+  max_rejections_per_seed: 5
+
+rq3_pilot: {configs: 48, design: sobol, metrics: [spearman, kendall, top5_overlap]}
+analysis:
+  hypervolume_reference: {auc: 0.5, core_seconds: "1.1 x max observed"}
+  test: wilcoxon_signed_rank_per_model

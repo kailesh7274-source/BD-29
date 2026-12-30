@@ -1,0 +1,29 @@
+# data and Spark scratch live in ~/bd29-data (Linux side), never here
+data/
+*.parquet
+*.csv.gz
+*.zip
+spark-warehouse/
+metastore_db/
+derby.log
+
+# logs and bulky run outputs
+logs/
+results/raw/
+*.log
+
+# papers are copyrighted: keep PDFs out of git, keep the index
+papers/**/*.pdf
+
+# python
+__pycache__/
+*.pyc
+.venv/
+.ipynb_checkpoints/
+
+# OS / editors
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+*:Zone.Identifier

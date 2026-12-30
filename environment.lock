@@ -1,0 +1,19 @@
+# BD-29 environment.lock - generated 2026-12-28 18:16:49 IST by scripts/01_setup_env.sh
+os: Ubuntu 22.04.5 LTS / kernel 6.18.33.1-microsoft-standard-WSL2
+cpu: 13th Gen Intel(R) Core(TM) i5-13450HX  (nproc=16)
+ram_visible_gb: 11
+java: openjdk version "17.0.21.1" 2026-11-17
+spark_binary: 4.1.4 (spark-4.1.4-bin-hadoop3.tgz)
+python: Python 3.10.12
+packages:
+  matplotlib==3.10.9
+  numpy==2.2.6
+  optuna==5.1.0
+  pandas==2.3.3
+  pyarrow==25.0.1
+  pyspark==4.1.4
+  PyYAML==6.0.5
+  scikit-learn==1.7.2
+  scipy==1.15.3
+  shap==0.49.1
+  torch==2.14.1+cpu

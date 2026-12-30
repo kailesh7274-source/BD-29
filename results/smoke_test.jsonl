@@ -1,0 +1,5 @@
+{"asked":{"instances":1,"cores":8,"memory_gb":7.0,"partitions":16},"got":{"app_id": "app-20261228182902-0000", "executors": 1, "cores_each": [8], "storage_mem_mb_each": [4121], "register_s": 4.4, "job_s": 3.28, "job_ok": true}}
+{"asked":{"instances":2,"cores":4,"memory_gb":3.5,"partitions":16},"got":{"app_id": "app-20261228182924-0001", "executors": 2, "cores_each": [4], "storage_mem_mb_each": [1970], "register_s": 3.0, "job_s": 2.96, "job_ok": true}}
+{"asked":{"instances":4,"cores":2,"memory_gb":1.5,"partitions":32},"got":{"app_id": "app-20261228182946-0002", "executors": 4, "cores_each": [2], "storage_mem_mb_each": [742], "register_s": 3.0, "job_s": 4.21, "job_ok": true}}
+{"asked":{"instances":3,"cores":2,"memory_gb":2.0,"partitions":24},"got":{"app_id": "app-20261228183011-0003", "executors": 3, "cores_each": [2], "storage_mem_mb_each": [1049], "register_s": 3.0, "job_s": 3.88, "job_ok": true}}
+{"asked":{"instances":1,"cores":1,"memory_gb":1.0,"partitions":8},"got":{"app_id": "app-20261228183037-0004", "executors": 1, "cores_each": [1], "storage_mem_mb_each": [434], "register_s": 3.0, "job_s": 4.15, "job_ok": true}}

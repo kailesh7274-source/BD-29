@@ -1,0 +1,48 @@
+{
+  "source": "/home/kailesh/bd29-data/raw/HIGGS.csv.gz",
+  "source_bytes": 2816407858,
+  "rows_in_file": 11000000,
+  "pool_rows": 10500000,
+  "pool_signal_frac": 0.529963,
+  "seed": 29,
+  "splits": {
+    "train_p10": {
+      "rows": 80000,
+      "signal_frac": 0.52996,
+      "max_abs_std_mean_diff_vs_train": 0.0077
+    },
+    "train_p25": {
+      "rows": 200000,
+      "signal_frac": 0.52997,
+      "max_abs_std_mean_diff_vs_train": 0.0035
+    },
+    "train_p100": {
+      "rows": 800000,
+      "signal_frac": 0.52996,
+      "max_abs_std_mean_diff_vs_train": 0.0
+    },
+    "val": {
+      "rows": 200000,
+      "signal_frac": 0.52997,
+      "max_abs_std_mean_diff_vs_train": 0.0052
+    },
+    "test": {
+      "rows": 500000,
+      "signal_frac": 0.52901,
+      "max_abs_std_mean_diff_vs_train": 0.0032
+    }
+  },
+  "checks": {
+    "nested_10_in_25": true,
+    "nested_25_in_100": true,
+    "train_val_disjoint": true,
+    "test_is_last_rows": true,
+    "test_disjoint": true,
+    "sizes": true,
+    "no_missing": true,
+    "class_balance_within_0.002": true,
+    "feature_means_close (max |SMD| < 0.05)": true
+  },
+  "seconds": 146.2,
+  "created": "2026-12-28 18:39:21 IST"
+}

@@ -1,0 +1,18 @@
+{
+  "updated": "2026-12-29 04:00:15",
+  "done": {
+    "main": 183,
+    "pilot": 272,
+    "repeats": 0
+  },
+  "planned": {
+    "main": 1098,
+    "pilot": 432,
+    "repeats": 216
+  },
+  "complete_seeds": [
+    0
+  ],
+  "remaining_trials": 1291,
+  "eta_hours": 13.7
+}
